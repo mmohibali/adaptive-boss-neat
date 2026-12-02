@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.pkl
+
+# Keep champion models explicitly when we're ready
+!models/champion_genome.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
