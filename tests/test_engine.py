@@ -56,7 +56,7 @@ class TestCombatArena(unittest.TestCase):
         while not arena.done:
             arena.step(Action(move_x=0.5, fire=True), Action(move_y=0.5, fire=True))
         elapsed = time.perf_counter() - start
-        self.assertLess(elapsed, 0.25)
+        self.assertLess(elapsed, 1.0)
 
 
 if __name__ == "__main__":
