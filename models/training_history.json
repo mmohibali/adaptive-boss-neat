@@ -1,106 +1,282 @@
 [
   {
     "generation": 0,
-    "best_fitness": 481.04,
-    "mean_fitness": 226.62,
+    "best_fitness": 408.35,
+    "mean_fitness": 151.23,
     "species_count": 1,
     "best_hidden_nodes": 0,
     "best_enabled_connections": 40
   },
   {
     "generation": 1,
-    "best_fitness": 493.38,
-    "mean_fitness": 284.11,
-    "species_count": 1,
+    "best_fitness": 408.35,
+    "mean_fitness": 205.72,
+    "species_count": 2,
     "best_hidden_nodes": 0,
-    "best_enabled_connections": 41
+    "best_enabled_connections": 40
   },
   {
     "generation": 2,
-    "best_fitness": 493.38,
-    "mean_fitness": 300.44,
-    "species_count": 1,
+    "best_fitness": 408.35,
+    "mean_fitness": 218.52,
+    "species_count": 2,
     "best_hidden_nodes": 0,
-    "best_enabled_connections": 41
+    "best_enabled_connections": 40
   },
   {
     "generation": 3,
-    "best_fitness": 493.38,
-    "mean_fitness": 319.86,
-    "species_count": 1,
+    "best_fitness": 428.3,
+    "mean_fitness": 224.69,
+    "species_count": 2,
     "best_hidden_nodes": 0,
-    "best_enabled_connections": 41
+    "best_enabled_connections": 37
   },
   {
     "generation": 4,
-    "best_fitness": 496.18,
-    "mean_fitness": 310.34,
-    "species_count": 1,
+    "best_fitness": 446.29,
+    "mean_fitness": 245.06,
+    "species_count": 2,
     "best_hidden_nodes": 0,
-    "best_enabled_connections": 38
+    "best_enabled_connections": 37
   },
   {
     "generation": 5,
-    "best_fitness": 496.18,
-    "mean_fitness": 339.84,
-    "species_count": 1,
+    "best_fitness": 446.29,
+    "mean_fitness": 264.84,
+    "species_count": 2,
     "best_hidden_nodes": 0,
-    "best_enabled_connections": 38
+    "best_enabled_connections": 37
   },
   {
     "generation": 6,
-    "best_fitness": 496.18,
-    "mean_fitness": 338.66,
-    "species_count": 1,
+    "best_fitness": 446.29,
+    "mean_fitness": 252.59,
+    "species_count": 3,
     "best_hidden_nodes": 0,
-    "best_enabled_connections": 38
+    "best_enabled_connections": 37
   },
   {
     "generation": 7,
-    "best_fitness": 496.18,
-    "mean_fitness": 341.77,
-    "species_count": 1,
+    "best_fitness": 454.55,
+    "mean_fitness": 294.37,
+    "species_count": 3,
     "best_hidden_nodes": 0,
-    "best_enabled_connections": 38
+    "best_enabled_connections": 34
   },
   {
     "generation": 8,
-    "best_fitness": 496.18,
-    "mean_fitness": 330.1,
-    "species_count": 1,
+    "best_fitness": 454.55,
+    "mean_fitness": 314.03,
+    "species_count": 3,
     "best_hidden_nodes": 0,
-    "best_enabled_connections": 38
+    "best_enabled_connections": 34
   },
   {
     "generation": 9,
-    "best_fitness": 496.18,
-    "mean_fitness": 347.28,
-    "species_count": 1,
+    "best_fitness": 463.99,
+    "mean_fitness": 321.71,
+    "species_count": 3,
     "best_hidden_nodes": 0,
-    "best_enabled_connections": 38
+    "best_enabled_connections": 34
   },
   {
     "generation": 10,
-    "best_fitness": 496.18,
-    "mean_fitness": 352.15,
-    "species_count": 1,
+    "best_fitness": 488.96,
+    "mean_fitness": 307.7,
+    "species_count": 3,
     "best_hidden_nodes": 0,
-    "best_enabled_connections": 38
+    "best_enabled_connections": 33
   },
   {
     "generation": 11,
-    "best_fitness": 496.18,
-    "mean_fitness": 328.59,
-    "species_count": 1,
+    "best_fitness": 492.45,
+    "mean_fitness": 307.12,
+    "species_count": 3,
     "best_hidden_nodes": 0,
-    "best_enabled_connections": 38
+    "best_enabled_connections": 33
   },
   {
     "generation": 12,
-    "best_fitness": 510.33,
-    "mean_fitness": 337.55,
-    "species_count": 1,
-    "best_hidden_nodes": 1,
-    "best_enabled_connections": 36
+    "best_fitness": 492.45,
+    "mean_fitness": 322.9,
+    "species_count": 3,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 13,
+    "best_fitness": 492.45,
+    "mean_fitness": 339.8,
+    "species_count": 3,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 14,
+    "best_fitness": 492.45,
+    "mean_fitness": 312.65,
+    "species_count": 3,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 15,
+    "best_fitness": 492.45,
+    "mean_fitness": 312.83,
+    "species_count": 3,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 16,
+    "best_fitness": 492.45,
+    "mean_fitness": 312.78,
+    "species_count": 3,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 17,
+    "best_fitness": 492.45,
+    "mean_fitness": 327.72,
+    "species_count": 3,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 18,
+    "best_fitness": 492.45,
+    "mean_fitness": 313.84,
+    "species_count": 3,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 19,
+    "best_fitness": 492.45,
+    "mean_fitness": 321.76,
+    "species_count": 3,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 20,
+    "best_fitness": 492.45,
+    "mean_fitness": 347.9,
+    "species_count": 2,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 21,
+    "best_fitness": 492.45,
+    "mean_fitness": 349.24,
+    "species_count": 2,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 22,
+    "best_fitness": 492.45,
+    "mean_fitness": 352.6,
+    "species_count": 2,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 23,
+    "best_fitness": 492.45,
+    "mean_fitness": 318.39,
+    "species_count": 2,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 24,
+    "best_fitness": 492.45,
+    "mean_fitness": 337.66,
+    "species_count": 2,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 25,
+    "best_fitness": 492.45,
+    "mean_fitness": 335.76,
+    "species_count": 2,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 26,
+    "best_fitness": 492.45,
+    "mean_fitness": 344.74,
+    "species_count": 2,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 27,
+    "best_fitness": 492.45,
+    "mean_fitness": 341.02,
+    "species_count": 2,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 28,
+    "best_fitness": 492.45,
+    "mean_fitness": 365.04,
+    "species_count": 2,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 29,
+    "best_fitness": 492.45,
+    "mean_fitness": 359.04,
+    "species_count": 2,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 30,
+    "best_fitness": 492.45,
+    "mean_fitness": 382.61,
+    "species_count": 2,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 31,
+    "best_fitness": 492.45,
+    "mean_fitness": 336.22,
+    "species_count": 2,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 32,
+    "best_fitness": 492.45,
+    "mean_fitness": 364.13,
+    "species_count": 2,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 33,
+    "best_fitness": 492.45,
+    "mean_fitness": 368.11,
+    "species_count": 2,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
+  },
+  {
+    "generation": 34,
+    "best_fitness": 492.45,
+    "mean_fitness": 370.53,
+    "species_count": 3,
+    "best_hidden_nodes": 0,
+    "best_enabled_connections": 33
   }
 ]

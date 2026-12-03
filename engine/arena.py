@@ -16,20 +16,25 @@ class CombatArena:
         self.record_events = record_events
         self.reset()
 
-    def reset(self) -> None:
-        """Reset arena to starting combat positions."""
+    def reset(self, swap_sides: bool = False) -> None:
+        """Reset arena to starting combat positions (optionally mirroring spawn sides)."""
         mid_y = self.height * 0.5
+        p_x = self.width * (0.78 if swap_sides else 0.22)
+        b_x = self.width * (0.22 if swap_sides else 0.78)
+        p_ang = math.pi if swap_sides else 0.0
+        b_ang = 0.0 if swap_sides else math.pi
+
         self.player = Fighter(
             fighter_id="player",
-            x=self.width * 0.22,
+            x=p_x,
             y=mid_y,
-            facing_angle=0.0,
+            facing_angle=p_ang,
         )
         self.boss = Fighter(
             fighter_id="boss",
-            x=self.width * 0.78,
+            x=b_x,
             y=mid_y,
-            facing_angle=math.pi,
+            facing_angle=b_ang,
         )
         self.projectiles: list[Projectile] = []
         self.events: list[ArenaEvent] = []

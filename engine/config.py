@@ -6,7 +6,7 @@ MAX_MATCH_DURATION = 45.0  # Seconds before a match ends in a timeout
 # Arena dimensions (pixels)
 ARENA_WIDTH = 800.0
 ARENA_HEIGHT = 600.0
-WALL_MARGIN = 24.0  # Distance from wall counted as "corner hugging"
+WALL_MARGIN = 55.0  # Distance from wall counted as "corner hugging"
 
 # Fighter properties
 FIGHTER_RADIUS = 18.0

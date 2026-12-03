@@ -42,7 +42,7 @@ def score_match(arena: CombatArena) -> float:
         win_bonus = 20.0
 
     # 4. Penalties to prevent passive corner-camping or standing still
-    wall_penalty = stats.wall_hug_time * 1.5
+    wall_penalty = stats.wall_hug_time * 14.0
     damage_penalty = stats.damage_taken * 0.4
     inactivity_penalty = 20.0 if stats.distance_moved < 120.0 else 0.0
 
@@ -64,9 +64,11 @@ def score_match(arena: CombatArena) -> float:
 def run_match_against_bot(
     net: neat.nn.FeedForwardNetwork,
     bot: CombatBot,
+    swap_sides: bool = False,
 ) -> MatchReport:
     """Simulate one full headless combat match between a NEAT network and a bot."""
     arena = CombatArena(record_events=False)
+    arena.reset(swap_sides=swap_sides)
     bot.reset()
 
     while not arena.done:
@@ -94,13 +96,15 @@ def evaluate_genome_detailed(
     neat_config: neat.Config,
     seed: int = 42,
 ) -> tuple[float, list[MatchReport]]:
-    """Evaluate a genome against all 3 opponent archetypes and return avg fitness + reports."""
+    """Evaluate a genome against all 3 opponent archetypes (with mirrored spawn on Sniper)."""
     net = neat.nn.FeedForwardNetwork.create(genome, neat_config)
     bots = create_training_bots(seed=seed)
-    reports = [run_match_against_bot(net, bot) for bot in bots]
+    reports = [
+        run_match_against_bot(net, bot, swap_sides=(bot.name == "sniper"))
+        for bot in bots
+    ]
 
     avg_fitness = sum(r.fitness for r in reports) / len(reports)
-    # Small parsimony pressure keeps topologies clean without blocking useful hidden nodes
     enabled_conns = sum(1 for c in genome.connections.values() if c.enabled)
     complexity_penalty = 0.03 * enabled_conns
     return max(0.1, avg_fitness - complexity_penalty), reports

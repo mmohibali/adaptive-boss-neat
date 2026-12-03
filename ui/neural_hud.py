@@ -183,7 +183,7 @@ class NeuralTopologyHUD:
         lines = [
             f"Boss HP: {arena.boss.hp:5.1f}   |   Challenger HP: {arena.player.hp:5.1f}",
             f"Boss Dmg: {stats.damage_dealt:5.1f}  |   Evasions: {stats.evasions:2d}   |   Dashes: {stats.dashes_used:2d}",
-            "Controls: WASD Move | Mouse Aim | LMB Fire | RMB Spread | Space Dash",
+            "WASD Move | Mouse Aim | LMB Fire | RMB Spread | Space Dash",
             "Modes: [H] Human   [1] Rusher   [2] Sniper   [3] Dodger   [R] Reset",
         ]
         for i, line in enumerate(lines):
