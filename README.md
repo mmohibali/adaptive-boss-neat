@@ -5,7 +5,7 @@ A 2D top-down combat arena where an AI boss evolves both its **neural network to
 ## Status
 - [x] Milestone 1: Project architecture & environment setup
 - [x] Milestone 2: Headless 2D combat engine
-- [ ] Milestone 3: Multi-archetype training bots
+- [x] Milestone 3: Multi-archetype training bots
 - [ ] Milestone 4: Parallel NEAT evolution pipeline
 - [ ] Milestone 5: Pygame arena & live neural topology HUD
 - [ ] Milestone 6: Matplotlib analytics & JSON genome export
