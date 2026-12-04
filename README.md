@@ -9,5 +9,5 @@ A 2D top-down combat arena where an AI boss evolves both its **neural network to
 - [x] Milestone 4: Parallel NEAT evolution pipeline
 - [x] Milestone 5: Pygame arena & live neural topology HUD
 - [x] Milestone 6: Matplotlib analytics & JSON genome export
-- [ ] Milestone 7: HTML5 browser arena
+- [x] Milestone 7: HTML5 browser arena
 - [ ] Milestone 8: GitHub Pages deployment

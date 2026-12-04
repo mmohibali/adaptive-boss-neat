@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptive Boss Arena — NEAT Neuroevolution</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">NEAT NEUROEVOLUTION</span>
+        <h1>Adaptive Boss Arena</h1>
+        <p class="subtitle">
+          Fight a 2D combat boss whose neural network topology &amp; weights evolved in Python—running live at 60 FPS in your browser.
+        </p>
+      </div>
+      <div class="meta-pills" id="metaPills">
+        <div class="pill"><span class="pill-label">Fitness</span><strong id="metaFitness">—</strong></div>
+        <div class="pill"><span class="pill-label">Generations</span><strong id="metaGens">—</strong></div>
+        <div class="pill"><span class="pill-label">Topology</span><strong id="metaTopo">—</strong></div>
+        <div class="pill"><span class="pill-label">Session Score</span><strong id="sessionScore">0W - 0L</strong></div>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="mode-group">
+        <button class="btn active" data-mode="human">Fight Boss (Human)</button>
+        <button class="btn" data-mode="rusher">Watch vs Rusher</button>
+        <button class="btn" data-mode="sniper">Watch vs Sniper</button>
+        <button class="btn" data-mode="dodger">Watch vs Dodger</button>
+      </div>
+      <div class="action-group">
+        <button class="btn btn-secondary" id="btnPause">Pause</button>
+        <button class="btn btn-accent" id="btnReset">Rematch [R]</button>
+      </div>
+    </section>
+
+    <main class="stage">
+      <div class="canvas-card arena-card">
+        <canvas id="arenaCanvas" width="800" height="600"></canvas>
+      </div>
+      <div class="canvas-card hud-card">
+        <canvas id="hudCanvas" width="440" height="600"></canvas>
+      </div>
+    </main>
+
+    <footer class="controls-bar">
+      <div class="control-item"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</div>
+      <div class="control-item"><kbd>Mouse</kbd> Aim</div>
+      <div class="control-item"><kbd>Left Click</kbd> Primary Shot</div>
+      <div class="control-item"><kbd>Right Click</kbd> / <kbd>E</kbd> 5-Way Spread</div>
+      <div class="control-item"><kbd>Space</kbd> Invulnerable Dash</div>
+      <div class="control-item"><kbd>R</kbd> Rematch</div>
+    </footer>
+  </div>
+
+  <script defer src="network.js"></script>
+  <script defer src="bots.js"></script>
+  <script defer src="game.js"></script>
+</body>
+</html>
