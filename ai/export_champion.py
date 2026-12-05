@@ -7,7 +7,7 @@ from pathlib import Path
 import pickle
 import shutil
 import neat
-from ai.fitness import evaluate_genome_detailed
+from ai.fitness import evaluate_genome_multi_seed
 from ai.network_inspector import InspectableNetwork, OUTPUT_LABELS, SENSOR_LABELS
 
 
@@ -38,7 +38,9 @@ def export_champion(
         genome = pickle.load(f)
 
     inspector = InspectableNetwork.from_genome(genome, neat_config)
-    fitness, reports = evaluate_genome_detailed(genome, neat_config, seed=42)
+    fitness, reports = evaluate_genome_multi_seed(
+        genome, neat_config, seeds=(1001, 2002, 3003), difficulty="normal"
+    )
 
     generations_trained = 0
     if HISTORY_JSON_PATH.exists():

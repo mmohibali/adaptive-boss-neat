@@ -46,12 +46,29 @@ function createFighter(id, x, y, facing) {
 
 class WebCombatArena {
   constructor() {
+    this.spawnIndex = 0;
     this.reset();
   }
 
   reset() {
-    this.player = createFighter("player", CFG.W * 0.22, CFG.H * 0.5, 0);
-    this.boss = createFighter("boss", CFG.W * 0.78, CFG.H * 0.5, Math.PI);
+    const presets = [
+      [0.24, 0.50, 0.76, 0.50],
+      [0.76, 0.50, 0.24, 0.50],
+      [0.24, 0.28, 0.76, 0.72],
+      [0.76, 0.28, 0.24, 0.72],
+    ];
+    const [pxf, pyf, bxf, byf] = presets[this.spawnIndex % presets.length];
+    this.spawnIndex += 1;
+
+    const px = CFG.W * pxf;
+    const py = CFG.H * pyf;
+    const bx = CFG.W * bxf;
+    const by = CFG.H * byf;
+
+    this.player = createFighter("player", px, py, Math.atan2(by - py, bx - px));
+    this.boss = createFighter("boss", bx, by, Math.atan2(py - by, px - bx));
+    this.aimEstVx = { player: 0, boss: 0 };
+    this.aimEstVy = { player: 0, boss: 0 };
     this.projectiles = [];
     this.particles = [];
     this.afterimages = [];
@@ -82,39 +99,106 @@ class WebCombatArena {
   getBossSensors() {
     const me = this.boss;
     const enemy = this.player;
-    const relEx = (enemy.x - me.x) / CFG.W;
-    const relEy = (enemy.y - me.y) / CFG.H;
-    const evx = clamp(enemy.vx / CFG.DASH_SPEED, -1, 1);
-    const evy = clamp(enemy.vy / CFG.DASH_SPEED, -1, 1);
 
-    const incoming = this.projectiles
-      .filter((p) => p.ownerId !== "boss")
-      .sort(
-        (a, b) =>
-          (a.x - me.x) ** 2 + (a.y - me.y) ** 2 - ((b.x - me.x) ** 2 + (b.y - me.y) ** 2)
-      );
+    const dx = enemy.x - me.x;
+    const dy = enemy.y - me.y;
+    const dist = Math.max(1e-5, Math.hypot(dx, dy));
+    const dirX = dx / dist;
+    const dirY = dy / dist;
+    const normDist = clamp(dist / 500.0, 0, 1) * 2 - 1;
+    const evx = clamp(enemy.vx / CFG.SPEED, -1, 1);
+    const evy = clamp(enemy.vy / CFG.SPEED, -1, 1);
 
-    const projFeatures = [];
-    for (let i = 0; i < 2; i++) {
-      if (i < incoming.length) {
-        const p = incoming[i];
-        projFeatures.push(
-          (p.x - me.x) / CFG.W,
-          (p.y - me.y) / CFG.H,
-          clamp(p.vx / CFG.PROJ_SPEED, -1, 1),
-          clamp(p.vy / CFG.PROJ_SPEED, -1, 1)
-        );
+    const maxTtc = 0.65;
+    const cx = CFG.W * 0.5;
+    const cy = CFG.H * 0.5;
+    const threats = [];
+
+    for (const p of this.projectiles) {
+      if (p.ownerId === "boss") continue;
+      const vSq = p.vx * p.vx + p.vy * p.vy;
+      if (vSq < 1e-5) continue;
+
+      const rx = me.x - p.x;
+      const ry = me.y - p.y;
+      const ttc = (rx * p.vx + ry * p.vy) / vSq;
+      if (ttc <= 0 || ttc >= maxTtc) continue;
+
+      const closeX = p.x + p.vx * ttc;
+      const closeY = p.y + p.vy * ttc;
+      const offX = me.x - closeX;
+      const offY = me.y - closeY;
+      const missDist = Math.hypot(offX, offY);
+      if (missDist > me.radius + p.radius + 34.0) continue;
+
+      let ex, ey;
+      if (missDist > 4.0) {
+        ex = offX / missDist;
+        ey = offY / missDist;
       } else {
-        projFeatures.push(1.0, 1.0, 0.0, 0.0);
+        const spd = Math.sqrt(vSq);
+        const px1 = -p.vy / spd;
+        const py1 = p.vx / spd;
+        const px2 = p.vy / spd;
+        const py2 = -p.vx / spd;
+        const d1 = (me.x + px1 * 60 - cx) ** 2 + (me.y + py1 * 60 - cy) ** 2;
+        const d2 = (me.x + px2 * 60 - cx) ** 2 + (me.y + py2 * 60 - cy) ** 2;
+        [ex, ey] = d1 <= d2 ? [px1, py1] : [px2, py2];
+      }
+
+      const urg = clamp(1.0 - ttc / maxTtc, 0, 1);
+      threats.push({ ttc, ex, ey, urg });
+    }
+
+    threats.sort((a, b) => a.ttc - b.ttc);
+    const threatFeatures = [];
+    for (let i = 0; i < 2; i++) {
+      if (i < threats.length) {
+        threatFeatures.push(threats[i].ex, threats[i].ey, threats[i].urg);
+      } else {
+        threatFeatures.push(0.0, 0.0, 0.0);
       }
     }
 
     const normX = (me.x / CFG.W) * 2 - 1;
     const normY = (me.y / CFG.H) * 2 - 1;
     const dashReady = clamp(1 - me.dashCd / CFG.DASH_COOLDOWN, 0, 1);
+    const spreadReady = clamp(1 - me.spreadCd / CFG.SPREAD_COOLDOWN, 0, 1);
     const hpRatio = clamp(me.hp / me.maxHp, 0, 1);
 
-    return [relEx, relEy, evx, evy, ...projFeatures, normX, normY, dashReady, hpRatio];
+    return [
+      dirX,
+      dirY,
+      normDist,
+      evx,
+      evy,
+      ...threatFeatures,
+      normX,
+      normY,
+      dashReady,
+      spreadReady,
+      hpRatio,
+    ];
+  }
+
+  _autoAimAngle(f, enemy) {
+    let evx = enemy.vx;
+    let evy = enemy.vy;
+    const espd = Math.hypot(evx, evy);
+    if (espd > CFG.SPEED) {
+      const s = CFG.SPEED / espd;
+      evx *= s;
+      evy *= s;
+    }
+    const alpha = 0.16;
+    this.aimEstVx[f.id] += alpha * (evx - this.aimEstVx[f.id]);
+    this.aimEstVy[f.id] += alpha * (evy - this.aimEstVy[f.id]);
+
+    const dist = Math.hypot(enemy.x - f.x, enemy.y - f.y);
+    const t = Math.min(0.50, dist / CFG.PROJ_SPEED);
+    const tx = clamp(enemy.x + this.aimEstVx[f.id] * t * 0.78, enemy.radius, CFG.W - enemy.radius);
+    const ty = clamp(enemy.y + this.aimEstVy[f.id] * t * 0.78, enemy.radius, CFG.H - enemy.radius);
+    return Math.atan2(ty - f.y, tx - f.x);
   }
 
   step(playerAct, bossAct) {
@@ -135,9 +219,10 @@ class WebCombatArena {
     f.spreadCd = Math.max(0, f.spreadCd - dt);
     f.dashCd = Math.max(0, f.dashCd - dt);
 
-    f.facing = act.aimAngle !== null && act.aimAngle !== undefined
-      ? act.aimAngle
-      : Math.atan2(enemy.y - f.y, enemy.x - f.x);
+    f.facing =
+      act.aimAngle !== null && act.aimAngle !== undefined
+        ? act.aimAngle
+        : this._autoAimAngle(f, enemy);
 
     let mx = clamp(act.moveX, -1, 1);
     let my = clamp(act.moveY, -1, 1);
@@ -161,9 +246,10 @@ class WebCombatArena {
       f.stats.dashesUsed += 1;
     }
 
+    let desiredVx, desiredVy;
     if (f.dashTimer > 0) {
-      f.vx = f.dashDx * CFG.DASH_SPEED;
-      f.vy = f.dashDy * CFG.DASH_SPEED;
+      desiredVx = f.dashDx * CFG.DASH_SPEED;
+      desiredVy = f.dashDy * CFG.DASH_SPEED;
       f.dashTimer = Math.max(0, f.dashTimer - dt);
       this.afterimages.push({
         x: f.x,
@@ -174,12 +260,16 @@ class WebCombatArena {
         maxLife: 0.22,
       });
     } else {
-      f.vx = mx * CFG.SPEED;
-      f.vy = my * CFG.SPEED;
+      desiredVx = mx * CFG.SPEED;
+      desiredVy = my * CFG.SPEED;
     }
 
-    f.x = clamp(f.x + f.vx * dt, f.radius, CFG.W - f.radius);
-    f.y = clamp(f.y + f.vy * dt, f.radius, CFG.H - f.radius);
+    const prevX = f.x;
+    const prevY = f.y;
+    f.x = clamp(f.x + desiredVx * dt, f.radius, CFG.W - f.radius);
+    f.y = clamp(f.y + desiredVy * dt, f.radius, CFG.H - f.radius);
+    f.vx = (f.x - prevX) / dt;
+    f.vy = (f.y - prevY) / dt;
 
     if (f.dashTimer <= 0) {
       if (act.spread && f.spreadCd <= 0) {
@@ -332,7 +422,6 @@ function drawShip(ctx, x, y, angle, isBoss, alpha = 1.0) {
   ctx.translate(x, y);
   ctx.rotate(angle);
 
-  // Subtle aura
   ctx.fillStyle = isBoss ? "rgba(225, 29, 72, 0.18)" : "rgba(34, 184, 207, 0.18)";
   ctx.beginPath();
   ctx.arc(0, 0, 22, 0, Math.PI * 2);
@@ -353,12 +442,10 @@ function drawShip(ctx, x, y, angle, isBoss, alpha = 1.0) {
     ctx.fill();
     ctx.stroke();
 
-    // Twin cannons
     ctx.fillStyle = "#fda4af";
     ctx.fillRect(6, -11, 12, 4);
     ctx.fillRect(6, 7, 12, 4);
 
-    // Core
     ctx.fillStyle = "#fff0b4";
     ctx.beginPath();
     ctx.arc(-2, 0, 5.5, 0, Math.PI * 2);
@@ -385,16 +472,14 @@ function drawShip(ctx, x, y, angle, isBoss, alpha = 1.0) {
   ctx.restore();
 }
 
-function drawArena(ctx, arena, mode) {
+function drawArena(ctx, arena, mode, difficulty) {
   ctx.save();
 
-  // Screen shake
   if (arena.shakeTimer > 0) {
     const m = arena.shakeMag * (arena.shakeTimer / 0.25);
     ctx.translate((Math.random() * 2 - 1) * m, (Math.random() * 2 - 1) * m);
   }
 
-  // Background & tactical grid
   ctx.fillStyle = "#0b0f19";
   ctx.fillRect(0, 0, CFG.W, CFG.H);
 
@@ -413,12 +498,10 @@ function drawArena(ctx, arena, mode) {
     ctx.stroke();
   }
 
-  // Afterimages
   for (const a of arena.afterimages) {
     drawShip(ctx, a.x, a.y, a.facing, a.isBoss, 0.45 * (a.life / a.maxLife));
   }
 
-  // Projectiles
   for (const p of arena.projectiles) {
     const glow =
       p.ownerId === "player" ? "#38bdf8" : p.isSpread ? "#fb923c" : "#f43f5e";
@@ -439,7 +522,6 @@ function drawArena(ctx, arena, mode) {
     ctx.fill();
   }
 
-  // Fighters + cooldown bars
   for (const f of [arena.player, arena.boss]) {
     if (f.hp <= 0) continue;
     if (f.dashTimer > 0) {
@@ -451,7 +533,6 @@ function drawArena(ctx, arena, mode) {
     }
     drawShip(ctx, f.x, f.y, f.facing, f.id === "boss", 1.0);
 
-    // Dash readiness bar
     const bw = 34;
     const ready = clamp(1 - f.dashCd / CFG.DASH_COOLDOWN, 0, 1);
     ctx.fillStyle = "#1e293b";
@@ -460,7 +541,6 @@ function drawArena(ctx, arena, mode) {
     ctx.fillRect(f.x - bw / 2, f.y + f.radius + 8, bw * ready, 4);
   }
 
-  // Particles
   for (const p of arena.particles) {
     const ratio = Math.max(0, p.life / p.maxLife);
     ctx.fillStyle = p.color;
@@ -471,7 +551,6 @@ function drawArena(ctx, arena, mode) {
   }
   ctx.globalAlpha = 1;
 
-  // Top HP Bars
   const pRatio = arena.player.hp / arena.player.maxHp;
   ctx.fillStyle = "#1e293b";
   ctx.fillRect(18, 16, 260, 16);
@@ -480,7 +559,8 @@ function drawArena(ctx, arena, mode) {
   ctx.font = "bold 12px Consolas, monospace";
   ctx.fillStyle = "#f0f9ff";
   ctx.textAlign = "left";
-  const leftLabel = mode === "human" ? "HUMAN" : `BOT: ${mode.toUpperCase()}`;
+  const leftLabel =
+    mode === "human" ? "HUMAN" : `${mode.toUpperCase()} (${difficulty.toUpperCase()})`;
   ctx.fillText(`${leftLabel}  ${Math.round(arena.player.hp)}`, 24, 28);
 
   const bRatio = arena.boss.hp / arena.boss.maxHp;
@@ -493,13 +573,11 @@ function drawArena(ctx, arena, mode) {
   ctx.textAlign = "right";
   ctx.fillText(`NEAT BOSS  ${Math.round(arena.boss.hp)}`, bx + 254, 28);
 
-  // Timer
   const rem = Math.max(0, CFG.MAX_DURATION - arena.elapsed);
   ctx.fillStyle = "#e2e8f0";
   ctx.textAlign = "center";
   ctx.fillText(`${rem.toFixed(1)}s`, CFG.W / 2, 28);
 
-  // End-of-match overlay
   if (arena.done) {
     ctx.fillStyle = "rgba(8, 10, 18, 0.65)";
     ctx.fillRect(0, 0, CFG.W, CFG.H);
@@ -510,7 +588,7 @@ function drawArena(ctx, arena, mode) {
       msg = "NEAT BOSS WINS";
       col = "#f43f5e";
     } else if (arena.winner === "player") {
-      msg = mode === "human" ? "YOU DEFEATED THE BOSS!" : "BOT WINS!";
+      msg = mode === "human" ? "YOU DEFEATED THE BOSS!" : `${mode.toUpperCase()} BOT WINS!`;
       col = "#22d3ee";
     }
 
@@ -542,20 +620,21 @@ async function initApp() {
   const hud = new LiveTopologyHUD(hudCanvas, network);
   const arena = new WebCombatArena();
 
-  // Populate top metadata pills
   const meta = genomeData.metadata;
   document.getElementById("metaFitness").textContent = meta.fitness.toFixed(1);
   document.getElementById("metaGens").textContent = `${meta.generations_trained} gens`;
   document.getElementById("metaTopo").textContent = `${meta.num_hidden}H / ${meta.num_connections}C`;
 
   let mode = "human";
+  let difficulty = "normal";
   let bot = null;
   let paused = false;
   let recordedMatchEnd = false;
   let humanWins = 0;
   let bossWins = 0;
 
-  // Input state
+  const diffGroup = document.getElementById("difficultyGroup");
+
   const keys = new Set();
   const mouse = { x: CFG.W * 0.7, y: CFG.H * 0.5, left: false, right: false };
 
@@ -601,15 +680,31 @@ async function initApp() {
 
   function setMode(nextMode) {
     mode = nextMode;
-    bot = mode === "human" ? null : new BrowserBot(mode);
+    bot = mode === "human" ? null : new BrowserBot(mode, difficulty);
     document.querySelectorAll("[data-mode]").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.mode === mode);
     });
+    diffGroup.classList.toggle("dimmed", mode === "human");
     resetMatch();
+  }
+
+  function setDifficulty(nextDiff) {
+    difficulty = nextDiff;
+    document.querySelectorAll("[data-diff]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.diff === difficulty);
+    });
+    if (mode !== "human") {
+      bot = new BrowserBot(mode, difficulty);
+      resetMatch();
+    }
   }
 
   document.querySelectorAll("[data-mode]").forEach((btn) => {
     btn.addEventListener("click", () => setMode(btn.dataset.mode));
+  });
+
+  document.querySelectorAll("[data-diff]").forEach((btn) => {
+    btn.addEventListener("click", () => setDifficulty(btn.dataset.diff));
   });
 
   document.getElementById("btnReset").addEventListener("click", resetMatch);
@@ -619,8 +714,12 @@ async function initApp() {
   });
 
   function readHumanAction() {
-    const mx = (keys.has("d") || keys.has("arrowright") ? 1 : 0) - (keys.has("a") || keys.has("arrowleft") ? 1 : 0);
-    const my = (keys.has("s") || keys.has("arrowdown") ? 1 : 0) - (keys.has("w") || keys.has("arrowup") ? 1 : 0);
+    const mx =
+      (keys.has("d") || keys.has("arrowright") ? 1 : 0) -
+      (keys.has("a") || keys.has("arrowleft") ? 1 : 0);
+    const my =
+      (keys.has("s") || keys.has("arrowdown") ? 1 : 0) -
+      (keys.has("w") || keys.has("arrowup") ? 1 : 0);
     const aim = Math.atan2(mouse.y - arena.player.y, mouse.x - arena.player.x);
     return {
       moveX: mx,
@@ -632,7 +731,6 @@ async function initApp() {
     };
   }
 
-  // Fixed-timestep 60Hz game loop (smooth on 60Hz, 120Hz, and 144Hz monitors)
   let lastTime = performance.now();
   let accumulator = 0;
 
@@ -669,11 +767,11 @@ async function initApp() {
       }
     }
 
-    drawArena(arenaCtx, arena, mode);
+    drawArena(arenaCtx, arena, mode, difficulty);
     const modeLabel =
       mode === "human"
         ? "Human vs NEAT Boss"
-        : `Spectate: ${mode[0].toUpperCase() + mode.slice(1)}Bot vs Boss`;
+        : `${mode[0].toUpperCase() + mode.slice(1)}Bot [${difficulty.toUpperCase()}] vs Boss`;
     hud.draw(arena, modeLabel);
 
     requestAnimationFrame(frame);

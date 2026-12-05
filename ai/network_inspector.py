@@ -6,10 +6,10 @@ from neat.graphs import required_for_output
 
 
 SENSOR_LABELS = [
-    "Enemy dX", "Enemy dY", "Enemy vX", "Enemy vY",
-    "Proj1 dX", "Proj1 dY", "Proj1 vX", "Proj1 vY",
-    "Proj2 dX", "Proj2 dY", "Proj2 vX", "Proj2 vY",
-    "Wall X", "Wall Y", "Dash Rdy", "Boss HP",
+    "Enemy DirX", "Enemy DirY", "Enemy Dist", "Enemy vX", "Enemy vY",
+    "Dodge1 X", "Dodge1 Y", "Threat1 Urg",
+    "Dodge2 X", "Dodge2 Y", "Threat2 Urg",
+    "Wall X", "Wall Y", "Dash Rdy", "Spread Rdy", "Boss HP",
 ]
 
 OUTPUT_LABELS = [
@@ -36,7 +36,7 @@ class NodeSpec:
     bias: float
     response: float
     activation: str
-    incoming: list[tuple[int, float]]  # (source_node_id, weight)
+    incoming: list[tuple[int, float]]
 
 
 class InspectableNetwork:
@@ -53,8 +53,8 @@ class InspectableNetwork:
         self.input_ids = input_ids
         self.output_ids = output_ids
         self.eval_nodes = eval_nodes
-        self.connections = connections  # All active (in_id, out_id, weight) edges
-        self.layer_map = layer_map      # node_id -> visual column index
+        self.connections = connections
+        self.layer_map = layer_map
         self.node_values: dict[int, float] = {nid: 0.0 for nid in layer_map}
 
     @classmethod
@@ -73,11 +73,9 @@ class InspectableNetwork:
             for cg in genome.connections.values()
             if cg.enabled
         ]
-        # Prune dead-end nodes not connected to any output
         required = required_for_output(input_ids, output_ids, [(a, b) for a, b, _ in enabled_conns])
         active_set = set(input_ids) | required
 
-        # Build adjacency for topological evaluation & visual layer depth
         incoming_map: dict[int, list[tuple[int, float]]] = {nid: [] for nid in required}
         outgoing_map: dict[int, list[int]] = {nid: [] for nid in active_set}
         active_conns: list[tuple[int, int, float]] = []
@@ -88,7 +86,6 @@ class InspectableNetwork:
                 outgoing_map[src].append(dst)
                 active_conns.append((src, dst, weight))
 
-        # Topological sort + longest-path depth for clean left-to-right HUD layers
         in_degree = {nid: 0 for nid in active_set}
         for src, dst, _ in active_conns:
             in_degree[dst] += 1
@@ -107,13 +104,11 @@ class InspectableNetwork:
                 if in_degree[nxt] == 0:
                     queue.append(nxt)
 
-        # Ensure every required node is included even if disconnected
         for nid in required:
             if nid not in topo_order:
                 topo_order.append(nid)
                 depth.setdefault(nid, 1)
 
-        # Pin all outputs cleanly to the rightmost visual column
         hidden_ids = [nid for nid in required if nid not in output_ids]
         max_hidden_depth = max((depth.get(nid, 1) for nid in hidden_ids), default=0)
         output_layer = max_hidden_depth + 1

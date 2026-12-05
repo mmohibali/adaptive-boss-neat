@@ -22,8 +22,8 @@ class TestNeatPipeline(unittest.TestCase):
 
         fitness, reports = evaluate_genome_detailed(sample_genome, neat_config, seed=42)
         self.assertGreater(fitness, 0.0)
-        self.assertEqual(len(reports), 3)
-        self.assertEqual({r.bot_name for r in reports}, {"rusher", "sniper", "dodger"})
+        self.assertEqual(len(reports), 6)
+        self.assertEqual({r.bot_name.split("#")[0] for r in reports}, {"rusher", "sniper", "dodger"})
 
 
 if __name__ == "__main__":

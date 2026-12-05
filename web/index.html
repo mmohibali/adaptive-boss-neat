@@ -31,9 +31,17 @@
         <button class="btn" data-mode="sniper">Watch vs Sniper</button>
         <button class="btn" data-mode="dodger">Watch vs Dodger</button>
       </div>
-      <div class="action-group">
-        <button class="btn btn-secondary" id="btnPause">Pause</button>
-        <button class="btn btn-accent" id="btnReset">Rematch [R]</button>
+      <div class="right-controls">
+        <div class="difficulty-group dimmed" id="difficultyGroup" title="Choose difficulty for AI spectator bots">
+          <span class="group-label">Bot Difficulty</span>
+          <button class="btn btn-sm" data-diff="easy">Easy</button>
+          <button class="btn btn-sm active" data-diff="normal">Normal</button>
+          <button class="btn btn-sm" data-diff="hard">Hard</button>
+        </div>
+        <div class="action-group">
+          <button class="btn btn-secondary" id="btnPause">Pause</button>
+          <button class="btn btn-accent" id="btnReset">Rematch [R]</button>
+        </div>
       </div>
     </section>
 

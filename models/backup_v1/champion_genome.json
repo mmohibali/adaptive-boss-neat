@@ -1,0 +1,552 @@
+{
+  "metadata": {
+    "fitness": 654.75,
+    "generations_trained": 50,
+    "num_inputs": 16,
+    "num_hidden": 3,
+    "num_outputs": 5,
+    "num_connections": 28,
+    "sensor_labels": [
+      "Enemy DirX",
+      "Enemy DirY",
+      "Enemy Dist",
+      "Enemy vX",
+      "Enemy vY",
+      "Dodge1 X",
+      "Dodge1 Y",
+      "Threat1 Urg",
+      "Dodge2 X",
+      "Dodge2 Y",
+      "Threat2 Urg",
+      "Wall X",
+      "Wall Y",
+      "Dash Rdy",
+      "Spread Rdy",
+      "Boss HP"
+    ],
+    "output_labels": [
+      "Move X",
+      "Move Y",
+      "Fire",
+      "Dash",
+      "Spread"
+    ],
+    "matchups": [
+      {
+        "bot": "rusher#S0",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 20,
+        "boss_hp_remaining": 29.0,
+        "score": 619.08
+      },
+      {
+        "bot": "sniper#S2",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 9,
+        "boss_hp_remaining": 32.0,
+        "score": 555.8
+      },
+      {
+        "bot": "dodger#S0",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 11,
+        "boss_hp_remaining": 52.0,
+        "score": 619.12
+      },
+      {
+        "bot": "rusher#S1",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 16,
+        "boss_hp_remaining": 9.0,
+        "score": 590.74
+      },
+      {
+        "bot": "sniper#S3",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 3,
+        "boss_hp_remaining": 90.0,
+        "score": 623.92
+      },
+      {
+        "bot": "dodger#S1",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 15,
+        "boss_hp_remaining": 66.0,
+        "score": 652.43
+      },
+      {
+        "bot": "rusher#S0",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 15,
+        "boss_hp_remaining": 29.0,
+        "score": 622.27
+      },
+      {
+        "bot": "sniper#S2",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 8,
+        "boss_hp_remaining": 70.0,
+        "score": 614.59
+      },
+      {
+        "bot": "dodger#S0",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 23,
+        "boss_hp_remaining": 11.0,
+        "score": 573.26
+      },
+      {
+        "bot": "rusher#S1",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 16,
+        "boss_hp_remaining": 26.0,
+        "score": 615.37
+      },
+      {
+        "bot": "sniper#S3",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 4,
+        "boss_hp_remaining": 66.0,
+        "score": 620.72
+      },
+      {
+        "bot": "dodger#S1",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 21,
+        "boss_hp_remaining": 41.0,
+        "score": 628.09
+      },
+      {
+        "bot": "rusher#S0",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 13,
+        "boss_hp_remaining": 46.0,
+        "score": 637.05
+      },
+      {
+        "bot": "sniper#S2",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 7,
+        "boss_hp_remaining": 90.0,
+        "score": 586.84
+      },
+      {
+        "bot": "dodger#S0",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 14,
+        "boss_hp_remaining": 17.0,
+        "score": 601.83
+      },
+      {
+        "bot": "rusher#S1",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 20,
+        "boss_hp_remaining": 12.0,
+        "score": 588.76
+      },
+      {
+        "bot": "sniper#S3",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 9,
+        "boss_hp_remaining": 63.0,
+        "score": 630.02
+      },
+      {
+        "bot": "dodger#S1",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 3,
+        "boss_hp_remaining": 25.0,
+        "score": 577.28
+      }
+    ]
+  },
+  "input_ids": [
+    -1,
+    -2,
+    -3,
+    -4,
+    -5,
+    -6,
+    -7,
+    -8,
+    -9,
+    -10,
+    -11,
+    -12,
+    -13,
+    -14,
+    -15,
+    -16
+  ],
+  "output_ids": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "layer_map": {
+    "-1": 0,
+    "-2": 0,
+    "-3": 0,
+    "-4": 0,
+    "-5": 0,
+    "-6": 0,
+    "-7": 0,
+    "-8": 0,
+    "-9": 0,
+    "-10": 0,
+    "-11": 0,
+    "-12": 0,
+    "-13": 0,
+    "-14": 0,
+    "-15": 0,
+    "-16": 0,
+    "498": 1,
+    "221": 1,
+    "1007": 1,
+    "0": 2,
+    "1": 2,
+    "2": 2,
+    "3": 2,
+    "4": 2
+  },
+  "eval_nodes": [
+    {
+      "id": 221,
+      "bias": 0.470405,
+      "response": 1.0,
+      "activation": "sigmoid",
+      "incoming": [
+        [
+          -12,
+          0.694205
+        ]
+      ]
+    },
+    {
+      "id": 1007,
+      "bias": 0.210449,
+      "response": 1.0,
+      "activation": "tanh",
+      "incoming": [
+        [
+          -11,
+          1.040328
+        ]
+      ]
+    },
+    {
+      "id": 498,
+      "bias": 0.18425,
+      "response": 1.0,
+      "activation": "sigmoid",
+      "incoming": [
+        [
+          -5,
+          -2.269203
+        ],
+        [
+          -6,
+          -0.586128
+        ]
+      ]
+    },
+    {
+      "id": 0,
+      "bias": -0.207668,
+      "response": 1.0,
+      "activation": "tanh",
+      "incoming": [
+        [
+          -6,
+          3.767497
+        ],
+        [
+          -1,
+          1.01864
+        ],
+        [
+          -4,
+          -1.64118
+        ],
+        [
+          -3,
+          -0.188719
+        ],
+        [
+          -16,
+          -0.147865
+        ],
+        [
+          -9,
+          0.339187
+        ]
+      ]
+    },
+    {
+      "id": 1,
+      "bias": -0.524779,
+      "response": 1.0,
+      "activation": "tanh",
+      "incoming": [
+        [
+          -16,
+          2.109086
+        ],
+        [
+          -7,
+          3.912612
+        ],
+        [
+          -4,
+          -0.312353
+        ],
+        [
+          -2,
+          1.399815
+        ],
+        [
+          -14,
+          -1.838819
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "bias": 1.43489,
+      "response": 1.0,
+      "activation": "tanh",
+      "incoming": [
+        [
+          -4,
+          1.240839
+        ],
+        [
+          -10,
+          1.46207
+        ],
+        [
+          -16,
+          0.783242
+        ],
+        [
+          -11,
+          1.253949
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "bias": 0.255902,
+      "response": 1.0,
+      "activation": "sigmoid",
+      "incoming": [
+        [
+          -10,
+          0.740978
+        ],
+        [
+          -5,
+          -0.5265
+        ],
+        [
+          -6,
+          -1.351071
+        ],
+        [
+          221,
+          0.788794
+        ],
+        [
+          -8,
+          -0.215318
+        ],
+        [
+          -16,
+          0.229185
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "bias": 0.911844,
+      "response": 1.0,
+      "activation": "tanh",
+      "incoming": [
+        [
+          498,
+          -0.024827
+        ],
+        [
+          -6,
+          0.660659
+        ],
+        [
+          1007,
+          -0.323408
+        ]
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": -4,
+      "to": 4,
+      "weight": 1.240839
+    },
+    {
+      "from": -10,
+      "to": 2,
+      "weight": 0.740978
+    },
+    {
+      "from": -5,
+      "to": 498,
+      "weight": -2.269203
+    },
+    {
+      "from": -6,
+      "to": 0,
+      "weight": 3.767497
+    },
+    {
+      "from": -1,
+      "to": 0,
+      "weight": 1.01864
+    },
+    {
+      "from": -16,
+      "to": 1,
+      "weight": 2.109086
+    },
+    {
+      "from": -10,
+      "to": 4,
+      "weight": 1.46207
+    },
+    {
+      "from": -4,
+      "to": 0,
+      "weight": -1.64118
+    },
+    {
+      "from": -5,
+      "to": 2,
+      "weight": -0.5265
+    },
+    {
+      "from": -6,
+      "to": 2,
+      "weight": -1.351071
+    },
+    {
+      "from": -3,
+      "to": 0,
+      "weight": -0.188719
+    },
+    {
+      "from": -12,
+      "to": 221,
+      "weight": 0.694205
+    },
+    {
+      "from": 221,
+      "to": 2,
+      "weight": 0.788794
+    },
+    {
+      "from": -7,
+      "to": 1,
+      "weight": 3.912612
+    },
+    {
+      "from": -16,
+      "to": 0,
+      "weight": -0.147865
+    },
+    {
+      "from": -8,
+      "to": 2,
+      "weight": -0.215318
+    },
+    {
+      "from": -9,
+      "to": 0,
+      "weight": 0.339187
+    },
+    {
+      "from": -4,
+      "to": 1,
+      "weight": -0.312353
+    },
+    {
+      "from": 498,
+      "to": 3,
+      "weight": -0.024827
+    },
+    {
+      "from": -16,
+      "to": 4,
+      "weight": 0.783242
+    },
+    {
+      "from": -6,
+      "to": 3,
+      "weight": 0.660659
+    },
+    {
+      "from": -2,
+      "to": 1,
+      "weight": 1.399815
+    },
+    {
+      "from": -14,
+      "to": 1,
+      "weight": -1.838819
+    },
+    {
+      "from": -6,
+      "to": 498,
+      "weight": -0.586128
+    },
+    {
+      "from": -11,
+      "to": 4,
+      "weight": 1.253949
+    },
+    {
+      "from": -11,
+      "to": 1007,
+      "weight": 1.040328
+    },
+    {
+      "from": 1007,
+      "to": 3,
+      "weight": -0.323408
+    },
+    {
+      "from": -16,
+      "to": 2,
+      "weight": 0.229185
+    }
+  ]
+}

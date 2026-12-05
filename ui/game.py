@@ -1,8 +1,7 @@
-"""Interactive 60 FPS Pygame-ce Boss Arena with live NEAT topology HUD.
-
+"""
 Usage:
-    python -m ui.game                  # Play as Human vs evolved Champion Boss
-    python -m ui.game --mode sniper    # Spectate evolved Boss vs SniperBot
+    python -m ui.game
+    python -m ui.game --mode sniper --difficulty hard
 """
 
 import argparse
@@ -32,6 +31,7 @@ WINDOW_HEIGHT = int(config.ARENA_HEIGHT)
 
 ARENA_BG = (11, 15, 25)
 GRID_COLOR = (22, 30, 48)
+DIFFICULTIES = ("easy", "normal", "hard")
 
 
 @dataclass
@@ -71,7 +71,7 @@ def load_champion_network(
     if not genome_path.exists():
         raise FileNotFoundError(
             f"Champion genome not found at {genome_path}. "
-            "Run `python -m ai.train --generations 15` first."
+            "Run `python -m ai.train --generations 35` first."
         )
     with open(genome_path, "rb") as f:
         genome = pickle.load(f)
@@ -81,7 +81,12 @@ def load_champion_network(
 class ArenaApp:
     """Main interactive Pygame application."""
 
-    def __init__(self, network: InspectableNetwork, initial_mode: str = "human") -> None:
+    def __init__(
+        self,
+        network: InspectableNetwork,
+        initial_mode: str = "human",
+        initial_difficulty: str = "normal",
+    ) -> None:
         pygame.init()
         pygame.display.set_caption("Adaptive Boss Arena — NEAT Neuroevolution")
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
@@ -103,6 +108,8 @@ class ArenaApp:
         self.shake_timer = 0.0
         self.shake_intensity = 0.0
 
+        self.spawn_idx = 0
+        self.difficulty = initial_difficulty
         self.mode = initial_mode
         self.bot: CombatBot | None = None
         self._set_mode(initial_mode)
@@ -110,18 +117,25 @@ class ArenaApp:
     def _set_mode(self, mode: str) -> None:
         self.mode = mode
         if mode == "rusher":
-            self.bot = RusherBot(seed=42)
+            self.bot = RusherBot(seed=42, difficulty=self.difficulty)
         elif mode == "sniper":
-            self.bot = SniperBot(seed=42)
+            self.bot = SniperBot(seed=42, difficulty=self.difficulty)
         elif mode == "dodger":
-            self.bot = DodgerBot(seed=42)
+            self.bot = DodgerBot(seed=42, difficulty=self.difficulty)
         else:
             self.mode = "human"
             self.bot = None
         self._reset_match()
 
+    def _cycle_difficulty(self) -> None:
+        idx = (DIFFICULTIES.index(self.difficulty) + 1) % len(DIFFICULTIES)
+        self.difficulty = DIFFICULTIES[idx]
+        if self.mode != "human":
+            self._set_mode(self.mode)
+
     def _reset_match(self) -> None:
-        self.arena.reset()
+        self.arena.reset(spawn_index=self.spawn_idx)
+        self.spawn_idx = (self.spawn_idx + 1) % 4
         if self.bot is not None:
             self.bot.reset()
         self.particles.clear()
@@ -189,7 +203,6 @@ class ArenaApp:
                 self.shake_intensity = 12.0
 
     def _update_fx(self, dt: float) -> None:
-        # Spawn dash ghost trails while dashing
         for fighter in (self.arena.player, self.arena.boss):
             if fighter.is_dashing:
                 self.afterimages.append(
@@ -219,26 +232,24 @@ class ArenaApp:
             if a.life > 0:
                 alive_afterimages.append(a)
         self.afterimages = alive_afterimages
+
         self.shake_timer = max(0.0, self.shake_timer - dt)
 
     def _draw_arena(self) -> None:
         arena_surf = pygame.Surface((int(config.ARENA_WIDTH), int(config.ARENA_HEIGHT)))
         arena_surf.fill(ARENA_BG)
 
-        # Subtle tactical grid
         for x in range(0, int(config.ARENA_WIDTH), 40):
             pygame.draw.line(arena_surf, GRID_COLOR, (x, 0), (x, int(config.ARENA_HEIGHT)))
         for y in range(0, int(config.ARENA_HEIGHT), 40):
             pygame.draw.line(arena_surf, GRID_COLOR, (0, y), (int(config.ARENA_WIDTH), y))
 
-        # Dash afterimages
         for ghost in self.afterimages:
             base = self.sprites.boss if ghost.is_boss else self.sprites.player
             rot = pygame.transform.rotate(base, -math.degrees(ghost.angle))
             rot.set_alpha(int(130 * (ghost.life / ghost.max_life)))
             arena_surf.blit(rot, rot.get_rect(center=(ghost.x, ghost.y)))
 
-        # Projectiles
         for proj in self.arena.projectiles:
             if proj.owner_id == "player":
                 img = self.sprites.bullet_player
@@ -248,20 +259,16 @@ class ArenaApp:
                 img = self.sprites.bullet_boss
             arena_surf.blit(img, img.get_rect(center=(proj.x, proj.y)))
 
-        # Fighters + health & dash rings
         self._draw_fighter(arena_surf, self.arena.player, is_boss=False)
         self._draw_fighter(arena_surf, self.arena.boss, is_boss=True)
 
-        # Particles
         for p in self.particles:
             alpha_ratio = max(0.0, p.life / p.max_life)
             rad = max(1, int(p.radius * alpha_ratio))
             pygame.draw.circle(arena_surf, p.color, (int(p.x), int(p.y)), rad)
 
-        # Top Arena HP Bars
         self._draw_top_bars(arena_surf)
 
-        # Victory / KO Banner
         if self.arena.done:
             overlay = pygame.Surface((int(config.ARENA_WIDTH), int(config.ARENA_HEIGHT)), pygame.SRCALPHA)
             overlay.fill((8, 10, 18, 155))
@@ -275,11 +282,10 @@ class ArenaApp:
                 msg, col = "DRAW", (250, 204, 21)
 
             banner = self.font_banner.render(msg, True, col)
-            sub = self.font_sub.render("Press [R] to Rematch  |  [H] Human  [1-3] Bots", True, (226, 232, 240))
+            sub = self.font_sub.render("Press [R] Rematch | [H] Human | [1-3] Bots | [B] Bot Tier", True, (226, 232, 240))
             arena_surf.blit(banner, banner.get_rect(center=(config.ARENA_WIDTH / 2, config.ARENA_HEIGHT / 2 - 20)))
             arena_surf.blit(sub, sub.get_rect(center=(config.ARENA_WIDTH / 2, config.ARENA_HEIGHT / 2 + 24)))
 
-        # Apply subtle screen shake
         ox = oy = 0
         if self.shake_timer > 0:
             mag = int(self.shake_intensity * (self.shake_timer / 0.2))
@@ -290,7 +296,6 @@ class ArenaApp:
     def _draw_fighter(self, surf: pygame.Surface, fighter: Fighter, is_boss: bool) -> None:
         if not fighter.is_alive:
             return
-        # Invulnerability dash halo
         if fighter.is_dashing:
             pygame.draw.circle(surf, (250, 204, 21), (int(fighter.x), int(fighter.y)), int(fighter.radius + 7), 2)
 
@@ -298,7 +303,6 @@ class ArenaApp:
         rotated = pygame.transform.rotate(sprite, -math.degrees(fighter.facing_angle))
         surf.blit(rotated, rotated.get_rect(center=(fighter.x, fighter.y)))
 
-        # Compact dash-readiness bar beneath fighter
         bar_w = 34
         bx = int(fighter.x - bar_w / 2)
         by = int(fighter.y + fighter.radius + 8)
@@ -308,14 +312,12 @@ class ArenaApp:
         pygame.draw.rect(surf, fill_col, (bx, by, int(bar_w * ready), 4))
 
     def _draw_top_bars(self, surf: pygame.Surface) -> None:
-        # Player HP (left)
         p_ratio = self.arena.player.hp / self.arena.player.max_hp
         pygame.draw.rect(surf, (30, 41, 59), (18, 16, 260, 16), border_radius=4)
         pygame.draw.rect(surf, (34, 211, 238), (18, 16, int(260 * p_ratio), 16), border_radius=4)
-        label_l = "HUMAN" if self.mode == "human" else f"BOT: {self.mode.upper()}"
+        label_l = "HUMAN" if self.mode == "human" else f"{self.mode.upper()} ({self.difficulty.upper()})"
         surf.blit(self.font_hud.render(f"{label_l}  {self.arena.player.hp:.0f}", True, (240, 249, 255)), (24, 17))
 
-        # Boss HP (right)
         b_ratio = self.arena.boss.hp / self.arena.boss.max_hp
         bx = int(config.ARENA_WIDTH) - 278
         pygame.draw.rect(surf, (30, 41, 59), (bx, 16, 260, 16), border_radius=4)
@@ -323,7 +325,6 @@ class ArenaApp:
         lbl_b = self.font_hud.render(f"NEAT BOSS  {self.arena.boss.hp:.0f}", True, (255, 241, 242))
         surf.blit(lbl_b, (bx + 254 - lbl_b.get_width(), 17))
 
-        # Timer (center)
         rem = max(0.0, config.MAX_MATCH_DURATION - self.arena.elapsed_time)
         t_lbl = self.font_hud.render(f"{rem:04.1f}s", True, (226, 232, 240))
         surf.blit(t_lbl, t_lbl.get_rect(center=(config.ARENA_WIDTH / 2, 24)))
@@ -350,31 +351,33 @@ class ArenaApp:
                         self._set_mode("sniper")
                     elif event.key == pygame.K_3:
                         self._set_mode("dodger")
+                    elif event.key == pygame.K_b:
+                        self._cycle_difficulty()
                     elif event.key == pygame.K_SPACE:
                         dash_pressed = True
                 elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 3:
                     spread_pressed = True
 
             if not self.arena.done:
-                # 1. Boss neural forward pass (updates live HUD node activations)
                 sensors = self.arena.get_sensors("boss")
                 outputs = self.network.activate(sensors)
                 boss_action = Action.from_network_output(outputs)
 
-                # 2. Challenger action (Human or Bot)
                 if self.bot is not None:
                     player_action = self.bot.decide(self.arena, fighter_id="player")
                 else:
                     player_action = self._read_human_action(dash_pressed, spread_pressed)
 
-                # 3. Step deterministic physics + trigger FX
                 events = self.arena.step(player_action, boss_action, dt=config.DT)
                 self._process_events(events)
 
             self._update_fx(config.DT)
             self._draw_arena()
 
-            mode_label = "Human vs NEAT Boss" if self.mode == "human" else f"Spectate: {self.mode.capitalize()}Bot vs Boss"
+            if self.mode == "human":
+                mode_label = "Human vs NEAT Boss"
+            else:
+                mode_label = f"{self.mode.capitalize()}Bot [{self.difficulty.upper()}] vs Boss ([B] Tier)"
             self.hud.draw(self.screen, self.arena, mode_label)
 
             pygame.display.flip()
@@ -391,9 +394,15 @@ def main() -> None:
         default="human",
         help="Start in Human playable mode or Bot spectator mode.",
     )
+    parser.add_argument(
+        "--difficulty",
+        choices=list(DIFFICULTIES),
+        default="normal",
+        help="Bot difficulty tier for spectator modes.",
+    )
     args = parser.parse_args()
     network = load_champion_network()
-    ArenaApp(network, initial_mode=args.mode).run()
+    ArenaApp(network, initial_mode=args.mode, initial_difficulty=args.difficulty).run()
 
 
 if __name__ == "__main__":

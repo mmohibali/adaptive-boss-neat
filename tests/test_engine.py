@@ -14,9 +14,35 @@ class TestCombatArena(unittest.TestCase):
             self.assertGreaterEqual(val, -1.0)
             self.assertLessEqual(val, 1.0)
 
+    def test_sensors_detect_imminent_threat_and_ignore_passed_bullets(self) -> None:
+        arena = CombatArena()
+        # Closer bullet moving AWAY (already passed boss) -> should be ignored
+        passed = Projectile(
+            owner_id="player",
+            x=arena.boss.x + 25.0,
+            y=arena.boss.y,
+            vx=config.PROJ_SPEED,
+            vy=0.0,
+        )
+        arena.projectiles.append(passed)
+        # Sensor index 7 is Threat1 Urgency
+        self.assertAlmostEqual(arena.get_sensors("boss")[7], 0.0, places=5)
+
+        # Bullet flying straight toward boss -> urgency > 0 and perpendicular dodge on Y axis
+        incoming = Projectile(
+            owner_id="player",
+            x=arena.boss.x - 100.0,
+            y=arena.boss.y,
+            vx=config.PROJ_SPEED,
+            vy=0.0,
+        )
+        arena.projectiles.append(incoming)
+        sensors = arena.get_sensors("boss")
+        self.assertGreater(sensors[7], 0.5)
+        self.assertGreater(abs(sensors[6]), 0.9)  # Perpendicular Y escape
+
     def test_dash_invulnerability_prevents_damage_and_counts_evasion(self) -> None:
         arena = CombatArena(record_events=True)
-        # Place a player projectile directly onto the boss
         arena.projectiles.append(
             Projectile(
                 owner_id="player",
@@ -26,7 +52,6 @@ class TestCombatArena(unittest.TestCase):
                 vy=0.0,
             )
         )
-        # Boss dashes on this exact tick
         events = arena.step(Action(), Action(dash=True, move_y=-1.0))
         self.assertEqual(arena.boss.hp, config.FIGHTER_MAX_HP)
         self.assertGreaterEqual(arena.boss.stats.evasions, 1)
@@ -40,7 +65,6 @@ class TestCombatArena(unittest.TestCase):
 
     def test_primary_shot_deals_damage(self) -> None:
         arena = CombatArena()
-        # Player shoots straight at stationary boss until hit
         arena.step(Action(fire=True), Action())
         for _ in range(120):
             arena.step(Action(), Action())
@@ -48,6 +72,12 @@ class TestCombatArena(unittest.TestCase):
                 break
         self.assertLess(arena.boss.hp, config.FIGHTER_MAX_HP)
         self.assertEqual(arena.player.stats.damage_dealt, config.PROJ_DAMAGE)
+
+    def test_wall_clamping_zeros_blocked_velocity(self) -> None:
+        arena = CombatArena()
+        arena.boss.x = arena.width - arena.boss.radius
+        arena.step(Action(), Action(move_x=1.0, move_y=0.0))
+        self.assertAlmostEqual(arena.boss.vx, 0.0, places=5)
 
     def test_headless_simulation_throughput(self) -> None:
         """Ensure 1 full 45-second match simulates in a fraction of a second."""

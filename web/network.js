@@ -258,7 +258,7 @@ class LiveTopologyHUD {
     ctx.font = "11px Consolas, monospace";
     ctx.fillStyle = "#8a98b2";
     ctx.fillText(
-      "Green = Excitatory (+)   Red = Inhibitory (-)   Gold Ring = Firing",
+      "Green (+)  |  Red (-)  |  Gold Ring = Firing",
       boxX + 12,
       boxY + 67
     );

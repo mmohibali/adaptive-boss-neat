@@ -1,27 +1,27 @@
 {
   "metadata": {
-    "fitness": 492.45,
-    "generations_trained": 35,
+    "fitness": 622.01,
+    "generations_trained": 50,
     "num_inputs": 16,
-    "num_hidden": 0,
+    "num_hidden": 9,
     "num_outputs": 5,
-    "num_connections": 33,
+    "num_connections": 46,
     "sensor_labels": [
-      "Enemy dX",
-      "Enemy dY",
+      "Enemy DirX",
+      "Enemy DirY",
+      "Enemy Dist",
       "Enemy vX",
       "Enemy vY",
-      "Proj1 dX",
-      "Proj1 dY",
-      "Proj1 vX",
-      "Proj1 vY",
-      "Proj2 dX",
-      "Proj2 dY",
-      "Proj2 vX",
-      "Proj2 vY",
+      "Dodge1 X",
+      "Dodge1 Y",
+      "Threat1 Urg",
+      "Dodge2 X",
+      "Dodge2 Y",
+      "Threat2 Urg",
       "Wall X",
       "Wall Y",
       "Dash Rdy",
+      "Spread Rdy",
       "Boss HP"
     ],
     "output_labels": [
@@ -33,28 +33,148 @@
     ],
     "matchups": [
       {
-        "bot": "rusher",
+        "bot": "rusher#S0",
         "winner": "boss",
         "damage_dealt": 100.0,
-        "evasions": 19,
-        "boss_hp_remaining": 29.0,
-        "score": 485.24
+        "evasions": 32,
+        "boss_hp_remaining": 17.0,
+        "score": 604.21
       },
       {
-        "bot": "sniper",
+        "bot": "sniper#S2",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 15,
+        "boss_hp_remaining": 65.0,
+        "score": 608.71
+      },
+      {
+        "bot": "dodger#S0",
+        "winner": "boss",
+        "damage_dealt": 91.0,
+        "evasions": 23,
+        "boss_hp_remaining": 41.0,
+        "score": 552.49
+      },
+      {
+        "bot": "rusher#S1",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 36,
+        "boss_hp_remaining": 22.0,
+        "score": 605.5
+      },
+      {
+        "bot": "sniper#S3",
+        "winner": "boss",
+        "damage_dealt": 91.0,
+        "evasions": 19,
+        "boss_hp_remaining": 66.0,
+        "score": 577.79
+      },
+      {
+        "bot": "dodger#S1",
+        "winner": "boss",
+        "damage_dealt": 87.0,
+        "evasions": 16,
+        "boss_hp_remaining": 45.0,
+        "score": 547.57
+      },
+      {
+        "bot": "rusher#S0",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 16,
+        "boss_hp_remaining": 69.0,
+        "score": 655.69
+      },
+      {
+        "bot": "sniper#S2",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 13,
+        "boss_hp_remaining": 55.0,
+        "score": 597.68
+      },
+      {
+        "bot": "dodger#S0",
         "winner": "boss",
         "damage_dealt": 100.0,
         "evasions": 18,
-        "boss_hp_remaining": 20.0,
-        "score": 493.47
+        "boss_hp_remaining": 25.0,
+        "score": 589.71
       },
       {
-        "bot": "dodger",
+        "bot": "rusher#S1",
         "winner": "boss",
         "damage_dealt": 100.0,
+        "evasions": 24,
+        "boss_hp_remaining": 38.0,
+        "score": 626.76
+      },
+      {
+        "bot": "sniper#S3",
+        "winner": "boss",
+        "damage_dealt": 70.0,
         "evasions": 10,
-        "boss_hp_remaining": 80.0,
-        "score": 501.6
+        "boss_hp_remaining": 83.0,
+        "score": 498.92
+      },
+      {
+        "bot": "dodger#S1",
+        "winner": "boss",
+        "damage_dealt": 94.0,
+        "evasions": 13,
+        "boss_hp_remaining": 45.0,
+        "score": 567.29
+      },
+      {
+        "bot": "rusher#S0",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 29,
+        "boss_hp_remaining": 31.0,
+        "score": 618.7
+      },
+      {
+        "bot": "sniper#S2",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 14,
+        "boss_hp_remaining": 28.0,
+        "score": 572.25
+      },
+      {
+        "bot": "dodger#S0",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 20,
+        "boss_hp_remaining": 27.0,
+        "score": 577.1
+      },
+      {
+        "bot": "rusher#S1",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 25,
+        "boss_hp_remaining": 41.0,
+        "score": 623.54
+      },
+      {
+        "bot": "sniper#S3",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 13,
+        "boss_hp_remaining": 25.0,
+        "score": 529.95
+      },
+      {
+        "bot": "dodger#S1",
+        "winner": "boss",
+        "damage_dealt": 100.0,
+        "evasions": 11,
+        "boss_hp_remaining": 59.0,
+        "score": 526.72
       }
     ]
   },
@@ -100,351 +220,543 @@
     "-14": 0,
     "-15": 0,
     "-16": 0,
-    "0": 1,
-    "1": 1,
-    "2": 1,
-    "3": 1,
-    "4": 1
+    "101": 2,
+    "325": 1,
+    "102": 1,
+    "488": 1,
+    "1249": 1,
+    "555": 1,
+    "976": 1,
+    "533": 1,
+    "415": 1,
+    "0": 3,
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 3
   },
   "eval_nodes": [
     {
-      "id": 4,
-      "bias": -0.500004,
+      "id": 325,
+      "bias": 0.116185,
       "response": 1.0,
       "activation": "sigmoid",
-      "incoming": [
-        [
-          -12,
-          1.062686
-        ],
-        [
-          -14,
-          1.645456
-        ],
-        [
-          -6,
-          -1.294295
-        ],
-        [
-          -3,
-          -0.73653
-        ],
-        [
-          -13,
-          1.859016
-        ]
-      ]
+      "incoming": []
     },
     {
-      "id": 1,
-      "bias": 2.010285,
+      "id": 976,
+      "bias": -0.098544,
+      "response": 1.0,
+      "activation": "tanh",
+      "incoming": []
+    },
+    {
+      "id": 533,
+      "bias": -0.343694,
+      "response": 1.0,
+      "activation": "relu",
+      "incoming": []
+    },
+    {
+      "id": 415,
+      "bias": 1.330876,
+      "response": 1.0,
+      "activation": "tanh",
+      "incoming": []
+    },
+    {
+      "id": 488,
+      "bias": -0.046112,
+      "response": 1.0,
+      "activation": "sigmoid",
+      "incoming": []
+    },
+    {
+      "id": 555,
+      "bias": -0.424416,
+      "response": 1.0,
+      "activation": "tanh",
+      "incoming": []
+    },
+    {
+      "id": 1249,
+      "bias": 0.274192,
       "response": 1.0,
       "activation": "tanh",
       "incoming": [
         [
-          -13,
-          0.201076
-        ],
-        [
-          -14,
-          -1.473682
-        ],
-        [
-          -2,
-          0.7196
-        ],
-        [
-          -9,
-          1.672327
-        ],
-        [
-          -15,
-          0.145657
-        ],
-        [
-          -16,
-          -2.33953
-        ],
-        [
-          -4,
-          1.259193
-        ]
-      ]
-    },
-    {
-      "id": 2,
-      "bias": 1.654421,
-      "response": 1.0,
-      "activation": "relu",
-      "incoming": [
-        [
-          -7,
-          0.327241
-        ],
-        [
-          -9,
-          -1.453076
-        ],
-        [
-          -4,
-          0.803635
-        ],
-        [
-          -2,
-          -2.172644
-        ]
-      ]
-    },
-    {
-      "id": 0,
-      "bias": -2.701006,
-      "response": 1.0,
-      "activation": "relu",
-      "incoming": [
-        [
-          -4,
-          1.190525
-        ],
-        [
-          -13,
-          1.649445
-        ],
-        [
-          -6,
-          1.917154
-        ],
-        [
           -12,
-          -1.782358
-        ],
-        [
-          -5,
-          -0.780654
-        ],
-        [
-          -9,
-          -0.943274
-        ],
-        [
-          -10,
-          -2.196659
-        ],
-        [
-          -1,
-          -1.346511
+          1.125204
         ]
       ]
     },
     {
       "id": 3,
-      "bias": -0.060379,
+      "bias": 0.851895,
+      "response": 1.0,
+      "activation": "relu",
+      "incoming": [
+        [
+          -9,
+          2.610866
+        ],
+        [
+          -4,
+          -2.397778
+        ],
+        [
+          -15,
+          0.196783
+        ],
+        [
+          488,
+          0.255852
+        ]
+      ]
+    },
+    {
+      "id": 102,
+      "bias": 0.502013,
+      "response": 1.0,
+      "activation": "tanh",
+      "incoming": [
+        [
+          -3,
+          1.416897
+        ],
+        [
+          -7,
+          -2.039806
+        ],
+        [
+          -10,
+          0.111724
+        ],
+        [
+          -13,
+          3.505963
+        ],
+        [
+          -14,
+          -0.336162
+        ],
+        [
+          -2,
+          1.169392
+        ]
+      ]
+    },
+    {
+      "id": 101,
+      "bias": -0.243812,
+      "response": 1.0,
+      "activation": "tanh",
+      "incoming": [
+        [
+          415,
+          -0.796488
+        ],
+        [
+          -11,
+          0.628979
+        ],
+        [
+          -7,
+          1.726422
+        ],
+        [
+          -8,
+          -1.255244
+        ],
+        [
+          -2,
+          -2.211808
+        ],
+        [
+          -1,
+          -0.896606
+        ],
+        [
+          533,
+          -0.422884
+        ],
+        [
+          1249,
+          -1.286268
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "bias": -0.119896,
+      "response": 1.0,
+      "activation": "sigmoid",
+      "incoming": [
+        [
+          -12,
+          -0.411572
+        ],
+        [
+          -14,
+          1.202861
+        ],
+        [
+          -13,
+          2.541462
+        ],
+        [
+          102,
+          1.492872
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "bias": 1.946062,
+      "response": 1.0,
+      "activation": "sigmoid",
+      "incoming": [
+        [
+          -15,
+          2.367742
+        ],
+        [
+          -16,
+          -1.607823
+        ],
+        [
+          -10,
+          -0.522487
+        ],
+        [
+          -6,
+          -0.932084
+        ],
+        [
+          101,
+          -1.224097
+        ],
+        [
+          555,
+          -0.84331
+        ],
+        [
+          976,
+          4.172043
+        ],
+        [
+          325,
+          0.794971
+        ]
+      ]
+    },
+    {
+      "id": 0,
+      "bias": -0.145364,
       "response": 1.0,
       "activation": "tanh",
       "incoming": [
         [
           -14,
-          -0.159367
+          -1.098706
         ],
         [
-          -13,
-          0.415923
+          -7,
+          -0.865104
         ],
         [
-          -12,
-          -1.319362
+          -6,
+          2.22705
         ],
         [
-          -9,
-          0.442994
-        ],
-        [
-          -15,
-          -0.754721
+          -1,
+          -0.60716
         ],
         [
           -5,
-          0.417186
-        ],
-        [
-          -10,
-          1.208568
-        ],
-        [
-          -2,
-          -0.799256
+          0.210314
         ],
         [
           -4,
-          0.332157
+          -0.51217
+        ],
+        [
+          -10,
+          1.293485
+        ],
+        [
+          -12,
+          -3.167683
+        ],
+        [
+          101,
+          0.81683
+        ]
+      ]
+    },
+    {
+      "id": 1,
+      "bias": 0.576666,
+      "response": 1.0,
+      "activation": "tanh",
+      "incoming": [
+        [
+          -9,
+          -0.582861
+        ],
+        [
+          -1,
+          -0.183501
+        ],
+        [
+          -5,
+          -0.295571
+        ],
+        [
+          -2,
+          0.742597
+        ],
+        [
+          102,
+          -3.367462
+        ],
+        [
+          101,
+          1.235245
         ]
       ]
     }
   ],
   "connections": [
     {
-      "from": -12,
-      "to": 4,
-      "weight": 1.062686
-    },
-    {
-      "from": -4,
-      "to": 0,
-      "weight": 1.190525
-    },
-    {
-      "from": -14,
-      "to": 4,
-      "weight": 1.645456
-    },
-    {
-      "from": -7,
-      "to": 2,
-      "weight": 0.327241
-    },
-    {
-      "from": -14,
-      "to": 3,
-      "weight": -0.159367
-    },
-    {
-      "from": -13,
-      "to": 0,
-      "weight": 1.649445
-    },
-    {
-      "from": -6,
-      "to": 0,
-      "weight": 1.917154
-    },
-    {
-      "from": -13,
-      "to": 3,
-      "weight": 0.415923
-    },
-    {
-      "from": -9,
-      "to": 2,
-      "weight": -1.453076
-    },
-    {
-      "from": -13,
-      "to": 1,
-      "weight": 0.201076
-    },
-    {
-      "from": -14,
-      "to": 1,
-      "weight": -1.473682
-    },
-    {
-      "from": -12,
-      "to": 0,
-      "weight": -1.782358
-    },
-    {
-      "from": -4,
-      "to": 2,
-      "weight": 0.803635
-    },
-    {
-      "from": -2,
-      "to": 1,
-      "weight": 0.7196
-    },
-    {
-      "from": -9,
-      "to": 1,
-      "weight": 1.672327
-    },
-    {
-      "from": -12,
-      "to": 3,
-      "weight": -1.319362
-    },
-    {
-      "from": -9,
-      "to": 3,
-      "weight": 0.442994
-    },
-    {
-      "from": -6,
-      "to": 4,
-      "weight": -1.294295
-    },
-    {
-      "from": -5,
-      "to": 0,
-      "weight": -0.780654
-    },
-    {
-      "from": -9,
-      "to": 0,
-      "weight": -0.943274
-    },
-    {
-      "from": -3,
-      "to": 4,
-      "weight": -0.73653
-    },
-    {
       "from": -15,
-      "to": 3,
-      "weight": -0.754721
-    },
-    {
-      "from": -10,
-      "to": 0,
-      "weight": -2.196659
-    },
-    {
-      "from": -2,
       "to": 2,
-      "weight": -2.172644
+      "weight": 2.367742
     },
     {
-      "from": -15,
+      "from": -9,
+      "to": 3,
+      "weight": 2.610866
+    },
+    {
+      "from": -14,
+      "to": 0,
+      "weight": -1.098706
+    },
+    {
+      "from": -9,
       "to": 1,
-      "weight": 0.145657
-    },
-    {
-      "from": -13,
-      "to": 4,
-      "weight": 1.859016
+      "weight": -0.582861
     },
     {
       "from": -16,
-      "to": 1,
-      "weight": -2.33953
+      "to": 2,
+      "weight": -1.607823
+    },
+    {
+      "from": -7,
+      "to": 0,
+      "weight": -0.865104
+    },
+    {
+      "from": -10,
+      "to": 2,
+      "weight": -0.522487
     },
     {
       "from": -4,
-      "to": 1,
-      "weight": 1.259193
+      "to": 3,
+      "weight": -2.397778
     },
     {
-      "from": -5,
-      "to": 3,
-      "weight": 0.417186
+      "from": -6,
+      "to": 0,
+      "weight": 2.22705
     },
     {
       "from": -1,
       "to": 0,
-      "weight": -1.346511
+      "weight": -0.60716
     },
     {
-      "from": -10,
-      "to": 3,
-      "weight": 1.208568
+      "from": -5,
+      "to": 0,
+      "weight": 0.210314
     },
     {
-      "from": -2,
-      "to": 3,
-      "weight": -0.799256
+      "from": -12,
+      "to": 4,
+      "weight": -0.411572
     },
     {
       "from": -4,
+      "to": 0,
+      "weight": -0.51217
+    },
+    {
+      "from": -15,
       "to": 3,
-      "weight": 0.332157
+      "weight": 0.196783
+    },
+    {
+      "from": -6,
+      "to": 2,
+      "weight": -0.932084
+    },
+    {
+      "from": -10,
+      "to": 0,
+      "weight": 1.293485
+    },
+    {
+      "from": -1,
+      "to": 1,
+      "weight": -0.183501
+    },
+    {
+      "from": 415,
+      "to": 101,
+      "weight": -0.796488
+    },
+    {
+      "from": -5,
+      "to": 1,
+      "weight": -0.295571
+    },
+    {
+      "from": -14,
+      "to": 4,
+      "weight": 1.202861
+    },
+    {
+      "from": -12,
+      "to": 0,
+      "weight": -3.167683
+    },
+    {
+      "from": -13,
+      "to": 4,
+      "weight": 2.541462
+    },
+    {
+      "from": -2,
+      "to": 1,
+      "weight": 0.742597
+    },
+    {
+      "from": -3,
+      "to": 102,
+      "weight": 1.416897
+    },
+    {
+      "from": -7,
+      "to": 102,
+      "weight": -2.039806
+    },
+    {
+      "from": 488,
+      "to": 3,
+      "weight": 0.255852
+    },
+    {
+      "from": 101,
+      "to": 2,
+      "weight": -1.224097
+    },
+    {
+      "from": -10,
+      "to": 102,
+      "weight": 0.111724
+    },
+    {
+      "from": 102,
+      "to": 4,
+      "weight": 1.492872
+    },
+    {
+      "from": -11,
+      "to": 101,
+      "weight": 0.628979
+    },
+    {
+      "from": -7,
+      "to": 101,
+      "weight": 1.726422
+    },
+    {
+      "from": -13,
+      "to": 102,
+      "weight": 3.505963
+    },
+    {
+      "from": -14,
+      "to": 102,
+      "weight": -0.336162
+    },
+    {
+      "from": -2,
+      "to": 102,
+      "weight": 1.169392
+    },
+    {
+      "from": 101,
+      "to": 0,
+      "weight": 0.81683
+    },
+    {
+      "from": -8,
+      "to": 101,
+      "weight": -1.255244
+    },
+    {
+      "from": -2,
+      "to": 101,
+      "weight": -2.211808
+    },
+    {
+      "from": 102,
+      "to": 1,
+      "weight": -3.367462
+    },
+    {
+      "from": 101,
+      "to": 1,
+      "weight": 1.235245
+    },
+    {
+      "from": -1,
+      "to": 101,
+      "weight": -0.896606
+    },
+    {
+      "from": 533,
+      "to": 101,
+      "weight": -0.422884
+    },
+    {
+      "from": 555,
+      "to": 2,
+      "weight": -0.84331
+    },
+    {
+      "from": -12,
+      "to": 1249,
+      "weight": 1.125204
+    },
+    {
+      "from": 1249,
+      "to": 101,
+      "weight": -1.286268
+    },
+    {
+      "from": 976,
+      "to": 2,
+      "weight": 4.172043
+    },
+    {
+      "from": 325,
+      "to": 2,
+      "weight": 0.794971
     }
   ]
 }

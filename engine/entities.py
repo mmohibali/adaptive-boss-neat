@@ -6,12 +6,12 @@ from engine import config
 @dataclass
 class Action:
     """Control inputs for a single fighter on a single simulation tick."""
-    move_x: float = 0.0           # -1.0 (left) to 1.0 (right)
-    move_y: float = 0.0           # -1.0 (up) to 1.0 (down)
-    fire: bool = False            # Primary single shot
-    dash: bool = False            # High-speed invulnerable dash
-    spread: bool = False          # 5-projectile spread burst
-    aim_angle: float | None = None  # None = auto-aim at opponent (used by AI)
+    move_x: float = 0.0
+    move_y: float = 0.0
+    fire: bool = False
+    dash: bool = False
+    spread: bool = False
+    aim_angle: float | None = None
 
     @classmethod
     def from_network_output(cls, outputs: Sequence[float]) -> "Action":
@@ -33,17 +33,20 @@ class CombatStats:
     damage_taken: float = 0.0
     shots_fired: int = 0
     shots_hit: int = 0
-    evasions: int = 0             # Near-misses + bullets dodged via dash i-frames
+    evasions: int = 0
     dashes_used: int = 0
     survival_time: float = 0.0
     distance_moved: float = 0.0
+    x_travel: float = 0.0
+    y_travel: float = 0.0
     wall_hug_time: float = 0.0
+    center_time: float = 0.0
 
 
 @dataclass
 class Fighter:
     """Represents either the Player/Bot or the NEAT Boss."""
-    fighter_id: str               # "player" or "boss"
+    fighter_id: str
     x: float
     y: float
     vx: float = 0.0
@@ -53,12 +56,10 @@ class Fighter:
     hp: float = config.FIGHTER_MAX_HP
     max_hp: float = config.FIGHTER_MAX_HP
 
-    # Cooldown timers (seconds remaining; 0.0 = ready)
     fire_cd: float = 0.0
     spread_cd: float = 0.0
     dash_cd: float = 0.0
 
-    # Active dash state
     dash_timer: float = 0.0
     dash_dir_x: float = 0.0
     dash_dir_y: float = 0.0
@@ -85,14 +86,14 @@ class Projectile:
     radius: float = config.PROJ_RADIUS
     damage: float = config.PROJ_DAMAGE
     is_spread: bool = False
-    grazed: bool = False          # Prevents one bullet from counting as multiple evasions
+    grazed: bool = False
 
 
 @dataclass
 class ArenaEvent:
     """Lightweight event emitted by the engine for visual/audio effects."""
-    kind: str                     # "fire", "spread", "dash", "hit", "graze", "ko"
+    kind: str
     x: float
     y: float
     actor_id: str
-    value: float = 0.0            # Optional metadata (e.g., damage or angle)
+    value: float = 0.0
