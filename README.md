@@ -5,7 +5,7 @@
 
 A 2D top-down combat arena where an AI boss evolves **both its neural network topology and connection weights** using **NEAT (`neat-python`)**, trained headlessly in Python across multiple CPU cores with rotating seeds and exported to zero-dependency HTML5/JavaScript for live 60 FPS browser combat with a real-time neural topology HUD.
 
-<!-- Drag and drop your recorded 15–20s .mp4 gameplay demo in GitHub's web editor right here -->
+https://github.com/user-attachments/assets/450a735d-0136-4b58-b8a1-6e464f27a408
 
 ---
 
